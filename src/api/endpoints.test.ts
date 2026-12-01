@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import { actualizarEvento, actualizarProyecto, crearEvento, crearProyecto, eliminarEvento, eliminarProyecto, obtenerAsistenciasEvento, actualizarAsistente, crearAsistentes, eliminarAsistente, obtenerAsistentes, obtenerComentarios, obtenerInforme } from './endpoints';
 import { API_BASE_URL } from '../config/config';
-import { json, simularFetch, sobre, servidor, iniciarComoCoordinador, proyectoEntrada, eventoEntrada } from '../test/ayudas';
+import { json, simularFetch, sobre, servidor, iniciarComoCoordinador, proyectoEntrada, eventoEntrada } from '../test/helpers';
 
 beforeEach(() => {
   iniciarComoCoordinador();

@@ -1,10 +1,10 @@
 import { describe, expect, it, vi } from 'vitest';
 import { render, renderHook } from 'vitest-browser-react';
 import { Component, type ReactNode } from 'react';
-import { sesion } from './sesion';
+import { sesion } from './session';
 import { AuthProvider } from './AuthContext';
-import { AccesoDenegadoError, useAuth } from './contexto';
-import { json, jwtDePrueba, simularFetch, sobre } from '../test/ayudas';
+import { AccessDeniedError, useAuth } from './context';
+import { json, jwtDePrueba, simularFetch, sobre } from '../test/helpers';
 
 const envoltorio = ({ children }: { children: ReactNode }) => <AuthProvider>{children}</AuthProvider>;
 const montar = () => renderHook(() => useAuth(), { wrapper: envoltorio });
@@ -65,7 +65,7 @@ describe('iniciar sesión', () => {
 
     const error = await intentar(act, () => result.current.iniciarSesion('monitor.demo@example.com', 'x'));
 
-    expect(error).toBeInstanceOf(AccesoDenegadoError);
+    expect(error).toBeInstanceOf(AccessDeniedError);
     expect((error as Error).message).toContain('usa la app Android');
     expect(sesion.leer()).toBeNull();
     expect(result.current.estado.tipo).toBe('anonimo');
@@ -186,7 +186,7 @@ describe('useAuth', () => {
     // React imprime el error en consola aunque un límite lo capture; se silencia solo aquí.
     vi.spyOn(console, 'error').mockImplementation(() => {});
 
-    class Limite extends Component<{ children: ReactNode }, { mensaje: string | null }> {
+    class Limit extends Component<{ children: ReactNode }, { mensaje: string | null }> {
       state = { mensaje: null as string | null };
       static getDerivedStateFromError(error: Error) {
         return { mensaje: error.message };
@@ -195,15 +195,15 @@ describe('useAuth', () => {
         return this.state.mensaje ?? this.props.children;
       }
     }
-    const Sonda = () => {
+    const Probe = () => {
       useAuth();
       return null;
     };
 
     const screen = await render(
-      <Limite>
-        <Sonda />
-      </Limite>,
+      <Limit>
+        <Probe />
+      </Limit>,
     );
 
     await expect.element(screen.getByText(/AuthProvider/)).toBeInTheDocument();

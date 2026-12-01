@@ -1,9 +1,9 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import type { AsistenciaFila } from '../api/tipos';
+import type { AttendanceRow } from '../api/types';
 import { aCsv, asistenciasACsv, descargarCsv, informeACsv } from './csv';
-import { informeDePrueba } from '../test/ayudas';
+import { informeDePrueba } from '../test/helpers';
 
-const fila = (extra: Partial<AsistenciaFila> = {}): AsistenciaFila => ({
+const fila = (extra: Partial<AttendanceRow> = {}): AttendanceRow => ({
   codigo: 'ASI-0001',
   tipo: 'VECINO',
   estadoInscripcion: 'INSCRITO',

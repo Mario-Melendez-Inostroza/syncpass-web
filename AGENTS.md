@@ -24,23 +24,23 @@ npm run build      # tsc estricto + vite build (debe compilar)
 ```
 src/
   App/         enrutado y cabecera del panel
-  components/  Atomic Design, un componente por carpeta: atoms/ (Barra, Cargando, Logo, CodigoQrSvg, estilos), molecules/ (Campo, ErrorCaja, Tarjeta), organisms/ (EventoExtras)
-  hooks/       useCarga
-  paginas/     una pantalla por carpeta (InicioPagina, EventosPagina, AsistentesPagina, …)
-  api/         cliente.ts (fetch, token, renovación en 401), endpoints.ts (una función por endpoint), tipos.ts
+  components/  Atomic Design, un componente por carpeta: atoms/ (Bar, Loading, Logo, QrCodeSvg, styles), molecules/ (Field, ErrorBox, Card), organisms/ (EventExtras)
+  hooks/       useLoad
+  pages/     una pantalla por carpeta (HomePage, EventsPage, AttendeesPage, …)
+  api/         client.ts (fetch, token, renovación en 401), endpoints.ts (una función por endpoint), types.ts
   auth/        sesión en sessionStorage, contexto, lectura de roles del token
   config/      URL del backend, grupos, tiempos
-  utils/       csv, formato, formulario, qrTexto: lógica pura, fácil de probar
-  test/        solo ayudas compartidas (servidor simulado, datos de ejemplo) y setup
+  utils/       csv, format, form, qrText: lógica pura, fácil de probar
+  test/        solo helpers compartidos (helpers.ts) (servidor simulado, datos de ejemplo) y setup
 ```
 
-**Regla: cada carpeta lleva su test dentro** (`Barra/Barra.tsx` + `Barra/Barra.test.tsx`). Un componente, hook, página o módulo nuevo
+**Regla: cada carpeta lleva su test dentro** (`Bar/Bar.tsx` + `Bar/Bar.test.tsx`). Un componente, hook, página o módulo nuevo
 trae su `*.test.tsx` en su misma carpeta; `src/test/` no es para tests.
 
 ## Convenciones
 
-- Toda llamada al backend pasa por `api/endpoints.ts` y `api/cliente.ts`; las páginas no usan `fetch` directamente.
-- Los tipos de `api/tipos.ts` reflejan los DTO del backend. TypeScript en modo estricto, sin `any`.
+- Toda llamada al backend pasa por `api/endpoints.ts` y `api/client.ts`; las páginas no usan `fetch` directamente.
+- Los tipos de `api/types.ts` reflejan los DTO del backend. TypeScript en modo estricto, sin `any`.
 - Estilos con clases de Tailwind y los colores de marca definidos en `index.css`; solo modo claro.
 - Los formularios validan **antes** de enviar y muestran el mensaje del servidor ante un 400 o 409.
 - Rutas con `#` (hosting estático sin reglas de reescritura).

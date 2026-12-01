@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { decodificarPayload, esCoordinador, esMonitor, usuarioDe } from './jwt';
-import { jwtDePrueba } from '../test/ayudas';
+import { jwtDePrueba } from '../test/helpers';
 
 describe('jwt', () => {
   it('lee sub, email, nombre y grupos del id token', () => {

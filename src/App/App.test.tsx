@@ -1,8 +1,8 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { render } from 'vitest-browser-react';
 import App from './App';
-import { sesion } from '../auth/sesion';
-import { catalogoDePrueba, json, jwtDePrueba, simularFetch, sobre, ir, servidor, iniciarComoCoordinador } from '../test/ayudas';
+import { sesion } from '../auth/session';
+import { catalogoDePrueba, json, jwtDePrueba, simularFetch, sobre, ir, servidor, iniciarComoCoordinador } from '../test/helpers';
 
 beforeEach(() => ir('#/'));
 

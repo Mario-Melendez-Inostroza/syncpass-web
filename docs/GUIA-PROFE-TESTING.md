@@ -259,7 +259,7 @@ El reporte muestra: porcentaje global, líneas cubiertas y no cubiertas, estadí
 ## Notas de aplicación a SyncPass (no son del profe)
 
 - Los pasos 1, 3 y 4 (proyecto, Tailwind, Wouter) ya existen en este proyecto: no se rehacen.
-- Sección 6 (cada carpeta con su test): `src/components/<Nombre>/`, `src/hooks/<nombre>/`, `src/paginas/<Nombre>/`, `src/api`, `src/auth`, `src/config` y `src/utils` llevan sus `*.test.ts(x)` dentro. `src/test/` solo guarda ayudas compartidas (servidor simulado y datos de ejemplo).
+- Sección 6 (cada carpeta con su test): `src/components/<Nombre>/`, `src/hooks/<nombre>/`, `src/pages/<Nombre>/`, `src/api`, `src/auth`, `src/config` y `src/utils` llevan sus `*.test.ts(x)` dentro. `src/test/` solo guarda ayudas compartidas (servidor simulado y datos de ejemplo).
 - `render` y `renderHook` de `vitest-browser-react` (v2) son **asíncronos**: hay que escribir `const screen = await render(...)` y `const { result, act } = await renderHook(...)`. Los ejemplos de la guía los llaman sin `await`; en este proyecto todos los tests son `async` por eso.
 - `act` no viene de dom-testing-library: lo devuelve `renderHook`.
 - Los fragmentos de la guía tienen detalles que no compilan tal cual (`await` dentro de un `test` no `async`, `act` sin importar, `Route element=` que no existe en wouter, `createRoot` de `react-dom`). Se usa la intención de la guía con la API real de cada librería.

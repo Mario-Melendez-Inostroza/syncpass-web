@@ -99,9 +99,9 @@ en cada petición, y responde 403 a quien no corresponde aunque el botón estuvi
 
 | Mantenedor | Pantallas | Operaciones | Reglas |
 |---|---|---|---|
-| **Proyectos** ("creación de curso") | `ProyectoFormPagina` | Crear · editar · eliminar · listar | Fechas coherentes; no se elimina un proyecto con eventos (409) |
-| **Eventos** (talleres) | `EventoFormPagina`, `EventoPagina` | Crear · editar · eliminar · listar | Cupos, quórum mínimo ≤ cupos, GPS completo; no se elimina un evento con asistencias (409) |
-| **Asistentes** ("estudiantes del curso") | `AsistentesPagina` | Alta en lote (hasta 200) · editar · eliminar · filtrar | El código lo genera el servidor; sin datos personales |
+| **Proyectos** ("creación de curso") | `ProjectFormPage` | Crear · editar · eliminar · listar | Fechas coherentes; no se elimina un proyecto con eventos (409) |
+| **Eventos** (talleres) | `EventFormPage`, `EventPage` | Crear · editar · eliminar · listar | Cupos, quórum mínimo ≤ cupos, GPS completo; no se elimina un evento con asistencias (409) |
+| **Asistentes** ("estudiantes del curso") | `AttendeesPage` | Alta en lote (hasta 200) · editar · eliminar · filtrar | El código lo genera el servidor; sin datos personales |
 
 Cada formulario valida **antes de enviar** y, si el servidor rechaza algo, muestra su mensaje tal cual.
 
@@ -110,7 +110,7 @@ Cada formulario valida **antes de enviar** y, si el servidor rechaza algo, muest
 | Tecnología | Qué es | Por qué la elegimos |
 |---|---|---|
 | **React 19** | Biblioteca para construir interfaces con **componentes**: piezas reutilizables que se redibujan cuando cambia su estado | La interfaz del panel (formularios, listas, quórum que se actualiza solo) es mucho estado cambiante; React lo maneja sin tocar el DOM a mano |
-| **TypeScript (estricto)** | JavaScript con tipos, comprobados al compilar | Los errores aparecen al escribir, no en producción. Los tipos de `api/tipos.ts` reflejan los DTO del backend |
+| **TypeScript (estricto)** | JavaScript con tipos, comprobados al compilar | Los errores aparecen al escribir, no en producción. Los tipos de `api/types.ts` reflejan los DTO del backend |
 | **Vite 8** | Herramienta de desarrollo y compilación | Arranca al instante y recarga en caliente; genera un `dist/` pequeño y estático que se publica en cualquier hosting |
 | **Tailwind CSS 4** | Estilos con **clases utilitarias** (`flex`, `p-4`, `text-sky-700`) escritas junto al componente | No hay hojas de estilo enormes ni nombres de clase que inventar; el diseño queda consistente y los colores de marca viven en un solo lugar (`index.css`) |
 | **wouter** | Enrutador mínimo | Pesa muy poco; con rutas por `#` sirve en cualquier hosting estático sin reglas de reescritura |
@@ -123,17 +123,17 @@ Cada formulario valida **antes de enviar** y, si el servidor rechaza algo, muest
 La web es solo la **vista**: toda regla de negocio vive en el backend (controller → service → repository).
 
 ```
- Página (componente React)  ──►  api/endpoints.ts  ──►  api/cliente.ts  ──►  Backend (API Gateway → Spring Boot)
+ Página (componente React)  ──►  api/endpoints.ts  ──►  api/client.ts  ──►  Backend (API Gateway → Spring Boot)
    estado local, formulario      una función por          fetch + token +
    y validación                  endpoint                 renovación en 401
 ```
 
 | Capa | Archivos | Responsabilidad |
 |---|---|---|
-| Páginas | `paginas/<Nombre>/<Nombre>.tsx` | Dibujar, recoger datos del formulario, mostrar errores |
-| Cliente de la API | `api/cliente.ts`, `api/endpoints.ts`, `api/tipos.ts` | Una función por endpoint, tipada; añade el token y lo renueva |
+| Páginas | `pages/<Nombre>/<Nombre>.tsx` | Dibujar, recoger datos del formulario, mostrar errores |
+| Cliente de la API | `api/client.ts`, `api/endpoints.ts`, `api/types.ts` | Una función por endpoint, tipada; añade el token y lo renueva |
 | Sesión | `auth/*` | Guarda el token en `sessionStorage`, lee los roles, protege rutas |
-| Utilidades puras | `csv.ts`, `formulario.ts`, `qrTexto.ts`, `formato.ts` | Lógica sin pantalla: fácil de probar |
+| Utilidades puras | `csv.ts`, `form.ts`, `qrText.ts`, `format.ts` | Lógica sin pantalla: fácil de probar |
 
 ## Pruebas y CI
 
@@ -221,17 +221,17 @@ backend con el perfil `demo` (catálogo **ficticio**) o crea tus propios proyect
 ```
 src/
   App/                 enrutado y cabecera del panel
-  components/          Atomic Design, un componente por carpeta: atoms/ (Barra, Cargando, Logo, CodigoQrSvg, estilos), molecules/ (Campo, ErrorCaja, Tarjeta), organisms/ (EventoExtras)
-  hooks/               useCarga (carga de datos con recarga periódica)
-  paginas/             una pantalla por carpeta: InicioPagina, LoginPagina, EventosPagina, EventoPagina, …
-  api/                 cliente.ts (fetch, token, renovación en 401), endpoints.ts, tipos.ts
+  components/          Atomic Design, un componente por carpeta: atoms/ (Bar, Loading, Logo, QrCodeSvg, styles), molecules/ (Field, ErrorBox, Card), organisms/ (EventExtras)
+  hooks/               useLoad (carga de datos con recarga periódica)
+  pages/             una pantalla por carpeta: HomePage, LoginPage, EventsPage, EventPage, …
+  api/                 client.ts (fetch, token, renovación en 401), endpoints.ts, types.ts
   auth/                sesión en sessionStorage, contexto, lectura de roles del token
   config/              URL del backend, grupos y tiempos
-  utils/               csv, formato, formulario, qrTexto: lógica pura
-  test/                ayudas compartidas (servidor simulado, datos de ejemplo) y setup; los tests NO van aquí
+  utils/               csv, format, form, qrText: lógica pura
+  test/                helpers compartidos (helpers.ts) (servidor simulado, datos de ejemplo) y setup; los tests NO van aquí
 ```
 
-**Cada carpeta lleva su test al lado** (`Barra/Barra.tsx` + `Barra/Barra.test.tsx`, `utils/csv.ts` + `utils/csv.test.ts`).
+**Cada carpeta lleva su test al lado** (`Bar/Bar.tsx` + `Bar/Bar.test.tsx`, `utils/csv.ts` + `utils/csv.test.ts`).
 
 ## Seguridad
 
@@ -275,5 +275,5 @@ Proyecto del curso DSY1105 · Desarrollo de Aplicaciones Móviles · Duoc UC.
 | Integrante | GitHub | Aporte en este repositorio |
 |---|---|---|
 | Mario Meléndez | [Mario-Melendez-Inostroza](https://github.com/Mario-Melendez-Inostroza) | Desarrollo e integración del sistema |
-| Benjamín Canales | [bx1423](https://github.com/bx1423) | Pruebas del formato del código QR del asistente (`src/utils/qrTexto.test.ts`) |
+| Benjamín Canales | [bx1423](https://github.com/bx1423) | Pruebas del formato del código QR del asistente (`src/utils/qrText.test.ts`) |
 | María José Huenul | [Monnacohu](https://github.com/Monnacohu) | Pruebas del formato de fechas y horas (`src/utils/formato.test.ts`) |

@@ -3,20 +3,20 @@ import { Link, Redirect, Route, Router, Switch } from 'wouter';
 import { useHashLocation } from 'wouter/use-hash-location';
 import { AuthProvider } from '../auth/AuthContext';
 import { Logo } from '../components/atoms/Logo/Logo';
-import { useAuth } from '../auth/contexto';
+import { useAuth } from '../auth/context';
 import { esAsistente } from '../auth/jwt';
-import { MiCredencialPagina, TalleresPagina } from '../paginas/AsistentePaginas/AsistentePaginas';
-import { RecuperarPagina } from '../paginas/RecuperarPagina/RecuperarPagina';
-import { RegistroPagina } from '../paginas/RegistroPagina/RegistroPagina';
-import { AsistentesPagina } from '../paginas/AsistentesPagina/AsistentesPagina';
-import { CredencialesPagina } from '../paginas/CredencialesPagina/CredencialesPagina';
-import { EventoFormPagina } from '../paginas/EventoFormPagina/EventoFormPagina';
-import { EventoPagina } from '../paginas/EventoPagina/EventoPagina';
-import { EventosPagina } from '../paginas/EventosPagina/EventosPagina';
-import { InformesPagina } from '../paginas/InformesPagina/InformesPagina';
-import { InicioPagina } from '../paginas/InicioPagina/InicioPagina';
-import { LoginPagina } from '../paginas/LoginPagina/LoginPagina';
-import { ProyectoFormPagina } from '../paginas/ProyectoFormPagina/ProyectoFormPagina';
+import { MyCredentialPage, WorkshopsPage } from '../pages/AttendeePages/AttendeePages';
+import { RecoverPage } from '../pages/RecoverPage/RecoverPage';
+import { RegisterPage } from '../pages/RegisterPage/RegisterPage';
+import { AttendeesPage } from '../pages/AttendeesPage/AttendeesPage';
+import { CredentialsPage } from '../pages/CredentialsPage/CredentialsPage';
+import { EventFormPage } from '../pages/EventFormPage/EventFormPage';
+import { EventPage } from '../pages/EventPage/EventPage';
+import { EventsPage } from '../pages/EventsPage/EventsPage';
+import { ReportsPage } from '../pages/ReportsPage/ReportsPage';
+import { HomePage } from '../pages/HomePage/HomePage';
+import { LoginPage } from '../pages/LoginPage/LoginPage';
+import { ProjectFormPage } from '../pages/ProjectFormPage/ProjectFormPage';
 
 /** Un id de la dirección solo vale si es un entero positivo; si no, la página no existe. */
 function idValido(texto: string | undefined): number | null {
@@ -25,7 +25,7 @@ function idValido(texto: string | undefined): number | null {
 }
 
 /** Cabecera común a las pantallas del panel: logo, menú y el usuario con su cierre de sesión. */
-function Marco({ children }: { children: ReactNode }) {
+function Frame({ children }: { children: ReactNode }) {
   const { estado, cerrarSesion } = useAuth();
   const usuario = estado.tipo === 'activa' ? estado.usuario : null;
   const [ruta] = useHashLocation();
@@ -86,7 +86,7 @@ function Marco({ children }: { children: ReactNode }) {
   );
 }
 
-function NoEncontrada() {
+function NotFound() {
   return (
     <div className="py-16 text-center">
       <h1 className="text-2xl font-bold">Página no encontrada</h1>
@@ -98,16 +98,16 @@ function NoEncontrada() {
 }
 
 /** Sin sesión se ve el login en cualquier dirección; al entrar se conserva la dirección que se pidió. */
-function Rutas() {
+function Routes() {
   const { estado } = useAuth();
   // Sin sesión: la raíz es la página de inicio pública; cualquier otra dirección pide iniciar sesión.
   if (estado.tipo === 'anonimo') {
     return (
       <Switch>
-        <Route path="/" component={InicioPagina} />
-        <Route path="/registro" component={RegistroPagina} />
-        <Route path="/recuperar" component={RecuperarPagina} />
-        <Route component={LoginPagina} />
+        <Route path="/" component={HomePage} />
+        <Route path="/registro" component={RegisterPage} />
+        <Route path="/recuperar" component={RecoverPage} />
+        <Route component={LoginPage} />
       </Switch>
     );
   }
@@ -115,61 +115,61 @@ function Rutas() {
   // Asistente: solo ve los talleres y su credencial; el servidor además le niega todo lo del equipo (403).
   if (estado.usuario && esAsistente(estado.usuario)) {
     return (
-      <Marco>
+      <Frame>
         <Switch>
-          <Route path="/" component={TalleresPagina} />
-          <Route path="/credencial" component={MiCredencialPagina} />
+          <Route path="/" component={WorkshopsPage} />
+          <Route path="/credencial" component={MyCredentialPage} />
           <Route path="/ingresar">
             <Redirect to="/" replace />
           </Route>
           <Route path="/registro">
             <Redirect to="/" replace />
           </Route>
-          <Route component={NoEncontrada} />
+          <Route component={NotFound} />
         </Switch>
-      </Marco>
+      </Frame>
     );
   }
 
   return (
-    <Marco>
+    <Frame>
       <Switch>
-        <Route path="/" component={EventosPagina} />
+        <Route path="/" component={EventsPage} />
         {/* Quien acaba de entrar desde "Iniciar sesión" estaba en /ingresar: al panel. */}
         <Route path="/ingresar">
           <Redirect to="/" replace />
         </Route>
-        <Route path="/proyectos/nuevo">{() => <ProyectoFormPagina />}</Route>
+        <Route path="/proyectos/nuevo">{() => <ProjectFormPage />}</Route>
         <Route path="/proyectos/:id/editar">
           {(params) => {
             const id = idValido(params.id);
-            return id ? <ProyectoFormPagina key={id} id={id} /> : <NoEncontrada />;
+            return id ? <ProjectFormPage key={id} id={id} /> : <NotFound />;
           }}
         </Route>
         <Route path="/proyectos/:id/eventos/nuevo">
           {(params) => {
             const id = idValido(params.id);
-            return id ? <EventoFormPagina key={id} proyectoInicial={id} /> : <NoEncontrada />;
+            return id ? <EventFormPage key={id} proyectoInicial={id} /> : <NotFound />;
           }}
         </Route>
-        <Route path="/asistentes/credenciales" component={CredencialesPagina} />
-        <Route path="/asistentes" component={AsistentesPagina} />
-        <Route path="/informes" component={InformesPagina} />
+        <Route path="/asistentes/credenciales" component={CredentialsPage} />
+        <Route path="/asistentes" component={AttendeesPage} />
+        <Route path="/informes" component={ReportsPage} />
         <Route path="/eventos/:id/editar">
           {(params) => {
             const id = idValido(params.id);
-            return id ? <EventoFormPagina key={id} id={id} /> : <NoEncontrada />;
+            return id ? <EventFormPage key={id} id={id} /> : <NotFound />;
           }}
         </Route>
         <Route path="/eventos/:id">
           {(params) => {
             const id = Number(params.id);
-            return Number.isInteger(id) && id > 0 ? <EventoPagina key={id} id={id} /> : <NoEncontrada />;
+            return Number.isInteger(id) && id > 0 ? <EventPage key={id} id={id} /> : <NotFound />;
           }}
         </Route>
-        <Route component={NoEncontrada} />
+        <Route component={NotFound} />
       </Switch>
-    </Marco>
+    </Frame>
   );
 }
 
@@ -179,7 +179,7 @@ export default function App() {
   return (
     <Router hook={useHashLocation}>
       <AuthProvider>
-        <Rutas />
+        <Routes />
       </AuthProvider>
     </Router>
   );
