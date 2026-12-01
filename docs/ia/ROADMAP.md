@@ -28,5 +28,5 @@ Leyenda: ✅ hecho y verificado con pruebas · 🟡 hecho, falta probar en dispo
 - ✅ Recuperar contraseña desde la web (`#/recuperar`, con pruebas; sin probar contra el backend real por decisión del estudiante).
 - ✅ Quórum mínimo visible en la app; validación de `token_use` y cierre de `/api/auth/registro` en el backend (desplegados).
 - ✅ Atomic Design: componentes en `atoms/`, `molecules/` y `organisms/`.
-- ⬜ Mockups de la web, CSV en Excel, vista móvil e informe impreso, CORS al dominio real (los hace el estudiante o quedan por hacer).
+- ⬜ CSV en Excel, vista móvil e informe impreso, CORS al dominio real (los hace el estudiante o quedan por hacer).
 - ⬜ Propagar borrados del catálogo a los teléfonos ya sincronizados.

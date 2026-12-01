@@ -135,20 +135,6 @@ La web es solo la **vista**: toda regla de negocio vive en el backend (controlle
 | Sesión | `auth/*` | Guarda el token en `sessionStorage`, lee los roles, protege rutas |
 | Utilidades puras | `csv.ts`, `formulario.ts`, `qrTexto.ts`, `formato.ts` | Lógica sin pantalla: fácil de probar |
 
-## Mockup de la web
-
-```
- ┌─ Inicio (sin sesión) ──────────────────────────────────────────┐   ┌─ Panel del coordinador ───────────┐
- │ [logo]   Inicio  Cómo funciona  Contacto        [Iniciar sesión]│   │ Proyectos 3 · Eventos 8 · Próx. 2  │
- │                                                                 │   │ ▾ Alfabetización digital  [Editar] │
- │   Registra asistencia en terreno,                               │   │    Taller de correo   05/11  14/30 │
- │   incluso sin internet                [ fondo de ondas azules ] │   │    Quórum ▓▓▓▓▓░░ Faltan 4         │
- │   ✔ Sin papel  ✔ Con QR  ✔ Sin conexión  ✔ Datos seguros       │   │ [Nuevo proyecto] [Descargar CSV]   │
- └─────────────────────────────────────────────────────────────────┘   └────────────────────────────────────┘
-```
-
-La imagen de referencia con la que se construyó el inicio está en `src/assets/imagen_referencial.png` (local, no versionada).
-
 ## Pruebas y CI
 
 - **Pruebas:** `npm test` (Vitest en modo browser, Chromium con Playwright; la primera vez hay que ejecutar `npx playwright install chromium`).
