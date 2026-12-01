@@ -211,7 +211,7 @@ export function InformesPagina() {
             </p>
             <h2 className="text-2xl font-bold">{seleccion.titulo}</h2>
             <p className="text-sm text-zinc-500 dark:text-zinc-400 print:text-black">
-              Generado el {fechaHora(datos.generadoEn)}. Incluye solo lo que ya se sincronizó desde los teléfonos. Sin datos personales.
+              Generado el {fechaHora(datos.generadoEn)} · incluye solo lo que ya se sincronizó desde los teléfonos. Sin datos personales.
             </p>
           </header>
 

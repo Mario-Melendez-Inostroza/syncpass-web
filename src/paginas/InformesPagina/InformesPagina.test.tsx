@@ -77,3 +77,17 @@ describe('informes de impacto', () => {
     await expect.element(screen.getByRole('button', { name: 'Reintentar' })).toBeInTheDocument();
   });
 });
+
+describe('texto del informe', () => {
+  it('la línea «Generado el…» no termina una hora «p. m.» con un segundo punto', async () => {
+    servidor();
+    iniciarComoCoordinador();
+    ir('#/informes');
+    const screen = await render(<App />);
+
+    await expect.element(screen.getByText(/Generado el/)).toBeInTheDocument();
+    const texto = screen.getByText(/Generado el/).element().textContent ?? '';
+    expect(texto).not.toContain('..');
+    expect(texto).toContain(' · incluye solo lo que ya se sincronizó');
+  });
+});
