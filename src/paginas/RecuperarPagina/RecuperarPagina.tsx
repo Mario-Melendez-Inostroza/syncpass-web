@@ -2,8 +2,8 @@ import { useState, type FormEvent } from 'react';
 import { Link } from 'wouter';
 import { confirmarRecuperacion, solicitarRecuperacion } from '../../api/endpoints';
 import fondoHero from '../../assets/fondo-hero.webp';
-import { CLASE_BOTON_PRIMARIO, CLASE_CAMPO } from '../../components/estilos/estilos';
-import { Logo } from '../../components/Logo/Logo';
+import { CLASE_BOTON_PRIMARIO, CLASE_CAMPO } from '../../components/atoms/estilos/estilos';
+import { Logo } from '../../components/atoms/Logo/Logo';
 
 /**
  * Recuperar la contraseña en dos pasos: (1) se pide el código al correo; (2) se escribe el código de 6 dígitos y la

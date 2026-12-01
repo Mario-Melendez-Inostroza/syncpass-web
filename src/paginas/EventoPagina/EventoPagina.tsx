@@ -1,16 +1,16 @@
 import { useState } from 'react';
 import { Link } from 'wouter';
 import { obtenerAsistenciasEvento, obtenerResumen } from '../../api/endpoints';
-import { Barra } from '../../components/Barra/Barra';
-import { CLASE_BOTON_SECUNDARIO } from '../../components/estilos/estilos';
-import { Cargando } from '../../components/Cargando/Cargando';
-import { ErrorCaja } from '../../components/ErrorCaja/ErrorCaja';
-import { Tarjeta } from '../../components/Tarjeta/Tarjeta';
+import { Barra } from '../../components/atoms/Barra/Barra';
+import { CLASE_BOTON_SECUNDARIO } from '../../components/atoms/estilos/estilos';
+import { Cargando } from '../../components/atoms/Cargando/Cargando';
+import { ErrorCaja } from '../../components/molecules/ErrorCaja/ErrorCaja';
+import { Tarjeta } from '../../components/molecules/Tarjeta/Tarjeta';
 import { REFRESCO_QUORUM_MS } from '../../config/config';
 import { asistenciasACsv, descargarCsv } from '../../utils/csv';
 import { decimal, fechaHora, hora, porcentaje } from '../../utils/formato';
 import { useCarga } from '../../hooks/useCarga/useCarga';
-import { TarjetaAsistencias, TarjetaComentarios, TarjetaQuorum } from '../EventoExtras/EventoExtras';
+import { TarjetaAsistencias, TarjetaComentarios, TarjetaQuorum } from '../../components/organisms/EventoExtras/EventoExtras';
 
 function Cifra({ etiqueta, valor, nota }: { etiqueta: string; valor: string; nota?: string }) {
   return (

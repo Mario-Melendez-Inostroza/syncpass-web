@@ -1,12 +1,12 @@
 import { useState } from 'react';
 import { cancelarInscripcion, inscribirseEnTaller, obtenerMiPerfil, obtenerMisTalleres } from '../../api/endpoints';
 import type { Taller } from '../../api/tipos';
-import { CLASE_BOTON_PELIGRO, CLASE_BOTON_PRIMARIO } from '../../components/estilos/estilos';
-import { Cargando } from '../../components/Cargando/Cargando';
-import { ErrorCaja } from '../../components/ErrorCaja/ErrorCaja';
-import { Tarjeta } from '../../components/Tarjeta/Tarjeta';
+import { CLASE_BOTON_PELIGRO, CLASE_BOTON_PRIMARIO } from '../../components/atoms/estilos/estilos';
+import { Cargando } from '../../components/atoms/Cargando/Cargando';
+import { ErrorCaja } from '../../components/molecules/ErrorCaja/ErrorCaja';
+import { Tarjeta } from '../../components/molecules/Tarjeta/Tarjeta';
 import { fechaHora } from '../../utils/formato';
-import { CodigoQrSvg } from '../../components/CodigoQrSvg/CodigoQrSvg';
+import { CodigoQrSvg } from '../../components/atoms/CodigoQrSvg/CodigoQrSvg';
 import { contenidoQr } from '../../utils/qrTexto';
 import { useCarga } from '../../hooks/useCarga/useCarga';
 

@@ -2,11 +2,11 @@ import { useState, type FormEvent } from 'react';
 import { Link, useLocation } from 'wouter';
 import { actualizarProyecto, crearProyecto, eliminarProyecto, obtenerCatalogo } from '../../api/endpoints';
 import type { Proyecto, ProyectoEntrada } from '../../api/tipos';
-import { Campo } from '../../components/Campo/Campo';
-import { CLASE_BOTON_PELIGRO, CLASE_BOTON_PRIMARIO, CLASE_BOTON_SECUNDARIO, CLASE_CAMPO } from '../../components/estilos/estilos';
-import { Cargando } from '../../components/Cargando/Cargando';
-import { ErrorCaja } from '../../components/ErrorCaja/ErrorCaja';
-import { Tarjeta } from '../../components/Tarjeta/Tarjeta';
+import { Campo } from '../../components/molecules/Campo/Campo';
+import { CLASE_BOTON_PELIGRO, CLASE_BOTON_PRIMARIO, CLASE_BOTON_SECUNDARIO, CLASE_CAMPO } from '../../components/atoms/estilos/estilos';
+import { Cargando } from '../../components/atoms/Cargando/Cargando';
+import { ErrorCaja } from '../../components/molecules/ErrorCaja/ErrorCaja';
+import { Tarjeta } from '../../components/molecules/Tarjeta/Tarjeta';
 import { textoOpcional } from '../../utils/formulario';
 import { useCarga } from '../../hooks/useCarga/useCarga';
 

@@ -235,7 +235,7 @@ backend con el perfil `demo` (catálogo **ficticio**) o crea tus propios proyect
 ```
 src/
   App/                 enrutado y cabecera del panel
-  components/          un componente por carpeta: Tarjeta, Cargando, ErrorCaja, Barra, Campo, Logo, CodigoQrSvg, estilos
+  components/          Atomic Design, un componente por carpeta: atoms/ (Barra, Cargando, Logo, CodigoQrSvg, estilos), molecules/ (Campo, ErrorCaja, Tarjeta), organisms/ (EventoExtras)
   hooks/               useCarga (carga de datos con recarga periódica)
   paginas/             una pantalla por carpeta: InicioPagina, LoginPagina, EventosPagina, EventoPagina, …
   api/                 cliente.ts (fetch, token, renovación en 401), endpoints.ts, tipos.ts

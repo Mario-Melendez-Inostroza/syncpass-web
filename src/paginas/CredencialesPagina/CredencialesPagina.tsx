@@ -2,12 +2,12 @@ import { useMemo, useState } from 'react';
 import { Link } from 'wouter';
 import { obtenerAsistentes } from '../../api/endpoints';
 import type { AsistenteFila } from '../../api/tipos';
-import { CodigoQrSvg } from '../../components/CodigoQrSvg/CodigoQrSvg';
+import { CodigoQrSvg } from '../../components/atoms/CodigoQrSvg/CodigoQrSvg';
 import { contenidoQr } from '../../utils/qrTexto';
-import { Campo } from '../../components/Campo/Campo';
-import { CLASE_BOTON_PRIMARIO, CLASE_BOTON_SECUNDARIO, CLASE_CAMPO } from '../../components/estilos/estilos';
-import { Cargando } from '../../components/Cargando/Cargando';
-import { ErrorCaja } from '../../components/ErrorCaja/ErrorCaja';
+import { Campo } from '../../components/molecules/Campo/Campo';
+import { CLASE_BOTON_PRIMARIO, CLASE_BOTON_SECUNDARIO, CLASE_CAMPO } from '../../components/atoms/estilos/estilos';
+import { Cargando } from '../../components/atoms/Cargando/Cargando';
+import { ErrorCaja } from '../../components/molecules/ErrorCaja/ErrorCaja';
 import { useCarga } from '../../hooks/useCarga/useCarga';
 
 const TIPOS: Record<AsistenteFila['tipo'], string> = { ESTUDIANTE: 'Estudiante', VECINO: 'Vecino', DOCENTE: 'Docente' };

@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import { render } from 'vitest-browser-react';
-import App from '../../App/App';
-import { json, resumenDePrueba, sobre, ir, servidor, iniciarComoCoordinador } from '../../test/ayudas';
+import App from '../../../App/App';
+import { json, resumenDePrueba, sobre, ir, servidor, iniciarComoCoordinador } from '../../../test/ayudas';
 
 beforeEach(() => {
   ir('#/');

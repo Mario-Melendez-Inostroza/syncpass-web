@@ -19,7 +19,7 @@ import {
 import { useEffect, useState, type ReactNode } from 'react';
 import { Link } from 'wouter';
 import fondoHero from '../../assets/fondo-hero.webp';
-import { Logo } from '../../components/Logo/Logo';
+import { Logo } from '../../components/atoms/Logo/Logo';
 
 /**
  * Página de inicio pública de SyncPass: lo que ve quien aún no inició sesión. Con sesión, la raíz es el panel.

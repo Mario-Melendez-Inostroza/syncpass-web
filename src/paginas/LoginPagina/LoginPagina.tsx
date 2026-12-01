@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from 'react';
 import { Link } from 'wouter';
 import fondoHero from '../../assets/fondo-hero.webp';
-import { Logo } from '../../components/Logo/Logo';
+import { Logo } from '../../components/atoms/Logo/Logo';
 import { useAuth } from '../../auth/contexto';
 
 /**

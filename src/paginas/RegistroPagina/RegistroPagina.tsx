@@ -3,8 +3,8 @@ import { Link } from 'wouter';
 import { registrarAsistente } from '../../api/endpoints';
 import fondoHero from '../../assets/fondo-hero.webp';
 import { useAuth } from '../../auth/contexto';
-import { CLASE_BOTON_PRIMARIO, CLASE_CAMPO } from '../../components/estilos/estilos';
-import { Logo } from '../../components/Logo/Logo';
+import { CLASE_BOTON_PRIMARIO, CLASE_CAMPO } from '../../components/atoms/estilos/estilos';
+import { Logo } from '../../components/atoms/Logo/Logo';
 
 const TIPOS = [
   { valor: 'VECINO', texto: 'Vecino o vecina' },

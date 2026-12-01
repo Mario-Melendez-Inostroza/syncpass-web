@@ -3,10 +3,10 @@ import { useMemo } from 'react';
 import { Link } from 'wouter';
 import { obtenerCatalogo } from '../../api/endpoints';
 import type { Evento, Proyecto } from '../../api/tipos';
-import { CLASE_BOTON_SECUNDARIO } from '../../components/estilos/estilos';
-import { Cargando } from '../../components/Cargando/Cargando';
-import { ErrorCaja } from '../../components/ErrorCaja/ErrorCaja';
-import { Tarjeta } from '../../components/Tarjeta/Tarjeta';
+import { CLASE_BOTON_SECUNDARIO } from '../../components/atoms/estilos/estilos';
+import { Cargando } from '../../components/atoms/Cargando/Cargando';
+import { ErrorCaja } from '../../components/molecules/ErrorCaja/ErrorCaja';
+import { Tarjeta } from '../../components/molecules/Tarjeta/Tarjeta';
 import { fechaHora, hora, soloFecha } from '../../utils/formato';
 import { useCarga } from '../../hooks/useCarga/useCarga';
 

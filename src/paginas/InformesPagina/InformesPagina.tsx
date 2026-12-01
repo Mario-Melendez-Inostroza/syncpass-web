@@ -1,10 +1,10 @@
 import { useMemo, useState } from 'react';
 import { obtenerInforme } from '../../api/endpoints';
 import type { EventoInforme, ProyectoInforme, TotalesInforme } from '../../api/tipos';
-import { Campo } from '../../components/Campo/Campo';
-import { CLASE_BOTON_PRIMARIO, CLASE_BOTON_SECUNDARIO, CLASE_CAMPO } from '../../components/estilos/estilos';
-import { Cargando } from '../../components/Cargando/Cargando';
-import { ErrorCaja } from '../../components/ErrorCaja/ErrorCaja';
+import { Campo } from '../../components/molecules/Campo/Campo';
+import { CLASE_BOTON_PRIMARIO, CLASE_BOTON_SECUNDARIO, CLASE_CAMPO } from '../../components/atoms/estilos/estilos';
+import { Cargando } from '../../components/atoms/Cargando/Cargando';
+import { ErrorCaja } from '../../components/molecules/ErrorCaja/ErrorCaja';
 import { descargarCsv, informeACsv } from '../../utils/csv';
 import { decimal, fechaHora, soloFecha } from '../../utils/formato';
 import { useCarga } from '../../hooks/useCarga/useCarga';

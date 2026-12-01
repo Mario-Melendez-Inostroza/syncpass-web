@@ -1,13 +1,13 @@
 import { useState } from 'react';
-import { obtenerAsistenciasEvento, obtenerComentarios } from '../../api/endpoints';
-import type { AsistenciaFila, ResumenEvento } from '../../api/tipos';
-import { Barra } from '../../components/Barra/Barra';
-import { Cargando } from '../../components/Cargando/Cargando';
-import { ErrorCaja } from '../../components/ErrorCaja/ErrorCaja';
-import { Tarjeta } from '../../components/Tarjeta/Tarjeta';
-import { REFRESCO_QUORUM_MS } from '../../config/config';
-import { fechaHora } from '../../utils/formato';
-import { useCarga } from '../../hooks/useCarga/useCarga';
+import { obtenerAsistenciasEvento, obtenerComentarios } from '../../../api/endpoints';
+import type { AsistenciaFila, ResumenEvento } from '../../../api/tipos';
+import { Barra } from '../../atoms/Barra/Barra';
+import { Cargando } from '../../atoms/Cargando/Cargando';
+import { ErrorCaja } from '../../molecules/ErrorCaja/ErrorCaja';
+import { Tarjeta } from '../../molecules/Tarjeta/Tarjeta';
+import { REFRESCO_QUORUM_MS } from '../../../config/config';
+import { fechaHora } from '../../../utils/formato';
+import { useCarga } from '../../../hooks/useCarga/useCarga';
 
 /**
  * Cumplimiento del quórum mínimo del evento (caso §3.1: el coordinador "supervisa el cumplimiento del quórum

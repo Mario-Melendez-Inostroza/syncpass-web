@@ -1,4 +1,4 @@
-import logoCabecera from '../../assets/logo-cabecera.png';
+import logoCabecera from '../../../assets/logo-cabecera.png';
 
 /**
  * Logo de SyncPass (imagen de la marca, solo el nombre). `normal` es el de las cabeceras; `grande` el de las tarjetas de ingreso.

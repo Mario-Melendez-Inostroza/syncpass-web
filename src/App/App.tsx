@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 import { Link, Redirect, Route, Router, Switch } from 'wouter';
 import { useHashLocation } from 'wouter/use-hash-location';
 import { AuthProvider } from '../auth/AuthContext';
-import { Logo } from '../components/Logo/Logo';
+import { Logo } from '../components/atoms/Logo/Logo';
 import { useAuth } from '../auth/contexto';
 import { esAsistente } from '../auth/jwt';
 import { MiCredencialPagina, TalleresPagina } from '../paginas/AsistentePaginas/AsistentePaginas';

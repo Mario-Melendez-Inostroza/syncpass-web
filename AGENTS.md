@@ -24,7 +24,7 @@ npm run build      # tsc estricto + vite build (debe compilar)
 ```
 src/
   App/         enrutado y cabecera del panel
-  components/  un componente por carpeta (Tarjeta, Cargando, ErrorCaja, Barra, Campo, Logo, CodigoQrSvg, estilos)
+  components/  Atomic Design, un componente por carpeta: atoms/ (Barra, Cargando, Logo, CodigoQrSvg, estilos), molecules/ (Campo, ErrorCaja, Tarjeta), organisms/ (EventoExtras)
   hooks/       useCarga
   paginas/     una pantalla por carpeta (InicioPagina, EventosPagina, AsistentesPagina, …)
   api/         cliente.ts (fetch, token, renovación en 401), endpoints.ts (una función por endpoint), tipos.ts
