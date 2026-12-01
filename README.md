@@ -7,7 +7,7 @@ reporte de asistencia, administra a los asistentes (con credenciales QR) y emite
 La asistencia se registra desde la app Android (`syncpass-mobile`). Esta web habla con el backend (`syncpass-api`),
 **nunca directamente con Cognito**.
 
-React 19 · TypeScript (modo estricto) · Vite 8 · Tailwind 4 · wouter · Vitest.
+React 19 · TypeScript (modo estricto) · Vite 8 · Tailwind 4 · wouter · Vitest (Browser Mode).
 
 ## El sistema completo
 
@@ -114,7 +114,7 @@ Cada formulario valida **antes de enviar** y, si el servidor rechaza algo, muest
 | **Vite 8** | Herramienta de desarrollo y compilación | Arranca al instante y recarga en caliente; genera un `dist/` pequeño y estático que se publica en cualquier hosting |
 | **Tailwind CSS 4** | Estilos con **clases utilitarias** (`flex`, `p-4`, `text-sky-700`) escritas junto al componente | No hay hojas de estilo enormes ni nombres de clase que inventar; el diseño queda consistente y los colores de marca viven en un solo lugar (`index.css`) |
 | **wouter** | Enrutador mínimo | Pesa muy poco; con rutas por `#` sirve en cualquier hosting estático sin reglas de reescritura |
-| **Vitest + Testing Library** | Pruebas de componentes y lógica | Prueban como las usa una persona (buscan "botón Guardar"), con un servidor simulado |
+| **Vitest (Browser Mode) + vitest-browser-react + Playwright** | Pruebas de componentes y lógica, ejecutadas en un **Chromium real** | Prueban como las usa una persona (buscan "botón Guardar"), con un servidor simulado y en un navegador de verdad, no simulado. La guía del curso está en [`docs/GUIA-PROFE-TESTING.md`](docs/GUIA-PROFE-TESTING.md) |
 | **qrcode** | Genera la matriz del QR | Dibujamos el QR como **SVG** propio, sin canvas, imprimible |
 | **fontsource (Plus Jakarta Sans)** | Tipografía empaquetada | La web no pide nada a servidores de terceros |
 
@@ -130,7 +130,7 @@ La web es solo la **vista**: toda regla de negocio vive en el backend (controlle
 
 | Capa | Archivos | Responsabilidad |
 |---|---|---|
-| Páginas | `paginas/*.tsx` | Dibujar, recoger datos del formulario, mostrar errores |
+| Páginas | `paginas/<Nombre>/<Nombre>.tsx` | Dibujar, recoger datos del formulario, mostrar errores |
 | Cliente de la API | `api/cliente.ts`, `api/endpoints.ts`, `api/tipos.ts` | Una función por endpoint, tipada; añade el token y lo renueva |
 | Sesión | `auth/*` | Guarda el token en `sessionStorage`, lee los roles, protege rutas |
 | Utilidades puras | `csv.ts`, `formulario.ts`, `qrTexto.ts`, `formato.ts` | Lógica sin pantalla: fácil de probar |
@@ -151,10 +151,11 @@ La imagen de referencia con la que se construyó el inicio está en `src/assets/
 
 ## Pruebas y CI
 
-- **Pruebas:** `npm test` (Vitest). Cubren el cliente HTTP (token, renovación, errores), los formularios, el CSV (BOM, comillas,
+- **Pruebas:** `npm test` (Vitest en modo browser, Chromium con Playwright; la primera vez hay que ejecutar `npx playwright install chromium`).
+  `npm run coverage` genera el reporte de cobertura (`coverage/index.html`). Cubren el cliente HTTP (token, renovación, errores), los formularios, el CSV (BOM, comillas,
   inyección de fórmulas), el QR del asistente, el formato de fechas y las pantallas del panel y del asistente.
 - **Integración continua:** cada `push` y cada Pull Request ejecutan **GitHub Actions** (`.github/workflows/ci.yml`):
-  instala, revisa el lint, compila con TypeScript estricto y corre las pruebas.
+  instala, instala Chromium, revisa el lint, corre las pruebas y compila con TypeScript estricto.
 
 ## Qué hace
 
@@ -211,7 +212,8 @@ npm run dev                 # http://localhost:5173
 | Comando | Qué hace |
 |---|---|
 | `npm run dev` | Servidor de desarrollo |
-| `npm test` | 170 pruebas (Vitest + Testing Library) |
+| `npm test` | 224 pruebas (Vitest Browser Mode, Chromium) |
+| `npm run coverage` | Pruebas con reporte de cobertura (v8) en `coverage/` |
 | `npm run lint` | oxlint |
 | `npm run build` | Comprueba tipos (`tsc`, modo estricto) y genera `dist/` |
 
@@ -231,15 +233,18 @@ backend con el perfil `demo` (catálogo **ficticio**) o crea tus propios proyect
 
 ```
 src/
-  App.tsx            enrutado y cabecera del panel
-  marca.tsx          logo
-  paginas/           InicioPagina, LoginPagina, EventosPagina, EventoPagina, ProyectoFormPagina, EventoFormPagina
-  api/               cliente.ts (fetch, token, renovación en 401), endpoints.ts, tipos.ts
-  auth/              sesión en sessionStorage, contexto, lectura de roles del token
-  csv.ts             generación y descarga del CSV
-  formulario.ts      conversiones y validaciones de los formularios
-  test/              pruebas y ayudas (servidor simulado)
+  App/                 enrutado y cabecera del panel
+  components/          un componente por carpeta: Tarjeta, Cargando, ErrorCaja, Barra, Campo, Logo, CodigoQrSvg, estilos
+  hooks/               useCarga (carga de datos con recarga periódica)
+  paginas/             una pantalla por carpeta: InicioPagina, LoginPagina, EventosPagina, EventoPagina, …
+  api/                 cliente.ts (fetch, token, renovación en 401), endpoints.ts, tipos.ts
+  auth/                sesión en sessionStorage, contexto, lectura de roles del token
+  config/              URL del backend, grupos y tiempos
+  utils/               csv, formato, formulario, qrTexto: lógica pura
+  test/                ayudas compartidas (servidor simulado, datos de ejemplo) y setup; los tests NO van aquí
 ```
+
+**Cada carpeta lleva su test al lado** (`Barra/Barra.tsx` + `Barra/Barra.test.tsx`, `utils/csv.ts` + `utils/csv.test.ts`).
 
 ## Seguridad
 
@@ -273,7 +278,6 @@ Las pruebas verifican la lógica y las pantallas con un servidor **simulado**. S
 ## Pendiente
 
 - Probar el panel y los formularios en el navegador contra el backend desplegado.
-- Un aviso de lint (`react/set-state-in-effect`) sobre el patrón estándar de cargar al montar.
 - Gráficos en el informe: hoy son tablas y cifras; el PDF sale de la impresión del navegador.
 - Horas de participación por estudiante y lista de quién asistió a cada evento (hoy solo conteos).
 - Recuperar contraseña desde la web.
@@ -285,5 +289,5 @@ Proyecto del curso DSY1105 · Desarrollo de Aplicaciones Móviles · Duoc UC.
 | Integrante | GitHub | Aporte en este repositorio |
 |---|---|---|
 | Mario Meléndez | [Mario-Melendez-Inostroza](https://github.com/Mario-Melendez-Inostroza) | Desarrollo e integración del sistema |
-| Benjamín Canales | [bx1423](https://github.com/bx1423) | Pruebas del formato del código QR del asistente (`src/test/qrTesxto.test.ts`) |
-| María José Huenul | [Monnacohu](https://github.com/Monnacohu) | Pruebas del formato de fechas y horas (`src/test/formato-fechas.test.ts`) |
+| Benjamín Canales | [bx1423](https://github.com/bx1423) | Pruebas del formato del código QR del asistente (`src/utils/qrTexto.test.ts`) |
+| María José Huenul | [Monnacohu](https://github.com/Monnacohu) | Pruebas del formato de fechas y horas (`src/utils/formato.test.ts`) |

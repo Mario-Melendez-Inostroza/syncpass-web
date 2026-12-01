@@ -18,6 +18,8 @@ jobs:
           cache: npm
 
       - run: npm ci
+      # Las pruebas corren en Chromium real (Vitest Browser Mode + Playwright).
+      - run: npx playwright install --with-deps chromium
       - run: npm run lint
       - run: npm test
       - run: npm run build

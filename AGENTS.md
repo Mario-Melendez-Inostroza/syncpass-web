@@ -2,7 +2,7 @@
 
 Página de inicio pública, panel del coordinador y portal del asistente. Habla solo con el backend, nunca con Cognito.
 
-**Stack:** React 19 · TypeScript (modo estricto) · Vite 8 · Tailwind 4 · wouter · Vitest + Testing Library
+**Stack:** React 19 · TypeScript (modo estricto) · Vite 8 · Tailwind 4 · wouter · Vitest (Browser Mode) + vitest-browser-react
 
 Antes de tocar nada lee `docs/ia/REGLAS.md` y `docs/ia/CONTEXTO.md`; las decisiones ya tomadas están en `docs/ia/DECISIONES.md` y
 el estado del proyecto en `docs/ia/ROADMAP.md`.
@@ -13,7 +13,9 @@ el estado del proyecto en `docs/ia/ROADMAP.md`.
 npm ci
 npm run dev        # http://localhost:5173
 npm run lint       # oxlint
-npm test           # Vitest
+npx playwright install chromium   # una sola vez
+npm test           # Vitest en Chromium (modo watch; en CI corre una vez)
+npm run coverage   # pruebas + reporte de cobertura
 npm run build      # tsc estricto + vite build (debe compilar)
 ```
 
@@ -21,12 +23,19 @@ npm run build      # tsc estricto + vite build (debe compilar)
 
 ```
 src/
-  paginas/     una pantalla por archivo (InicioPagina, EventosPagina, AsistentesPagina, …)
+  App/         enrutado y cabecera del panel
+  components/  un componente por carpeta (Tarjeta, Cargando, ErrorCaja, Barra, Campo, Logo, CodigoQrSvg, estilos)
+  hooks/       useCarga
+  paginas/     una pantalla por carpeta (InicioPagina, EventosPagina, AsistentesPagina, …)
   api/         cliente.ts (fetch, token, renovación en 401), endpoints.ts (una función por endpoint), tipos.ts
   auth/        sesión en sessionStorage, contexto, lectura de roles del token
-  csv.ts, formulario.ts, qrTexto.ts, formato.ts   lógica pura, fácil de probar
-  test/        pruebas y servidor simulado
+  config/      URL del backend, grupos, tiempos
+  utils/       csv, formato, formulario, qrTexto: lógica pura, fácil de probar
+  test/        solo ayudas compartidas (servidor simulado, datos de ejemplo) y setup
 ```
+
+**Regla: cada carpeta lleva su test dentro** (`Barra/Barra.tsx` + `Barra/Barra.test.tsx`). Un componente, hook, página o módulo nuevo
+trae su `*.test.tsx` en su misma carpeta; `src/test/` no es para tests.
 
 ## Convenciones
 

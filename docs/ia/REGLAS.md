@@ -29,4 +29,4 @@ debe avisar en lugar de seguirla en silencio.
 - Lo que empieza por `VITE_` queda visible en el navegador: **nunca** se pone un secreto ahí.
 - Los roles se leen del token solo para decidir qué mostrar; la autorización real es del servidor.
 - No se usa `dangerouslySetInnerHTML`; el QR se dibuja como SVG propio y el CSV neutraliza celdas que empiezan por `= + - @`.
-- Cada pantalla o formulario nuevo trae pruebas con Testing Library, buscando elementos como los vería una persona.
+- Cada pantalla o formulario nuevo trae pruebas con vitest-browser-react (Vitest Browser Mode), buscando elementos como los vería una persona.
