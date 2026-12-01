@@ -22,6 +22,13 @@ import type {
 export const iniciarSesionServidor = (email: string, password: string) =>
   solicitar<Tokens>('/api/auth/login', { metodo: 'POST', cuerpo: { email, password }, autenticado: false });
 
+/** Recuperar la contraseña: (1) el servidor envía un código de 6 dígitos al correo; (2) se confirma con el código. Sin sesión. */
+export const solicitarRecuperacion = (email: string) =>
+  solicitar<null>('/api/auth/olvide-contrasena/solicitar', { metodo: 'POST', cuerpo: { email }, autenticado: false });
+
+export const confirmarRecuperacion = (datos: { email: string; codigo: string; nuevaContrasena: string }) =>
+  solicitar<null>('/api/auth/olvide-contrasena/confirmar', { metodo: 'POST', cuerpo: datos, autenticado: false });
+
 /** Crea la cuenta de un asistente (grupo ASISTENTE, fijado por el servidor). Sin sesión previa. */
 export const registrarAsistente = (datos: RegistroAsistenteEntrada) =>
   solicitar<MiPerfil>('/api/auth/registro-asistente', { metodo: 'POST', cuerpo: datos, autenticado: false });

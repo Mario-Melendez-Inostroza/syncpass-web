@@ -6,6 +6,7 @@ import { Logo } from '../components/Logo/Logo';
 import { useAuth } from '../auth/contexto';
 import { esAsistente } from '../auth/jwt';
 import { MiCredencialPagina, TalleresPagina } from '../paginas/AsistentePaginas/AsistentePaginas';
+import { RecuperarPagina } from '../paginas/RecuperarPagina/RecuperarPagina';
 import { RegistroPagina } from '../paginas/RegistroPagina/RegistroPagina';
 import { AsistentesPagina } from '../paginas/AsistentesPagina/AsistentesPagina';
 import { CredencialesPagina } from '../paginas/CredencialesPagina/CredencialesPagina';
@@ -105,6 +106,7 @@ function Rutas() {
       <Switch>
         <Route path="/" component={InicioPagina} />
         <Route path="/registro" component={RegistroPagina} />
+        <Route path="/recuperar" component={RecuperarPagina} />
         <Route component={LoginPagina} />
       </Switch>
     );

@@ -192,6 +192,7 @@ Rutas (con `#`, así sirve cualquier hosting estático sin reglas de reescritura
 |---|---|
 | `/#/` | Sin sesión: página de inicio. Con sesión: eventos |
 | `/#/ingresar` | Formulario de ingreso (con sesión redirige al panel) |
+| `/#/recuperar` | Recuperar la contraseña: se pide un código al correo y se cambia con él (sin sesión) |
 | `/#/eventos/:id` | Quórum del evento |
 | `/#/eventos/:id/editar` | Editar o eliminar un evento |
 | `/#/proyectos/nuevo` · `/#/proyectos/:id/editar` | Crear, editar o eliminar un proyecto |
@@ -212,7 +213,7 @@ npm run dev                 # http://localhost:5173
 | Comando | Qué hace |
 |---|---|
 | `npm run dev` | Servidor de desarrollo |
-| `npm test` | 224 pruebas (Vitest Browser Mode, Chromium) |
+| `npm test` | 228 pruebas (Vitest Browser Mode, Chromium) |
 | `npm run coverage` | Pruebas con reporte de cobertura (v8) en `coverage/` |
 | `npm run lint` | oxlint |
 | `npm run build` | Comprueba tipos (`tsc`, modo estricto) y genera `dist/` |
@@ -280,7 +281,6 @@ Las pruebas verifican la lógica y las pantallas con un servidor **simulado**. S
 - Probar el panel y los formularios en el navegador contra el backend desplegado.
 - Gráficos en el informe: hoy son tablas y cifras; el PDF sale de la impresión del navegador.
 - Horas de participación por estudiante y lista de quién asistió a cada evento (hoy solo conteos).
-- Recuperar contraseña desde la web.
 
 ## Equipo
 
