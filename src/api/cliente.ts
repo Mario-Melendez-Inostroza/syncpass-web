@@ -1,4 +1,4 @@
-import { API_BASE_URL } from '../config';
+import { API_BASE_URL } from '../config/config';
 import { sesion } from '../auth/sesion';
 import type { ApiResponse, ErrorBackend, Tokens } from './tipos';
 

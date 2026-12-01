@@ -1,4 +1,4 @@
-import { GRUPO_ASISTENTE, GRUPO_COORDINADOR, GRUPO_MONITOR } from '../config';
+import { GRUPO_ASISTENTE, GRUPO_COORDINADOR, GRUPO_MONITOR } from '../config/config';
 
 export interface Usuario {
   sub: string;

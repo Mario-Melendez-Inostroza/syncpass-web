@@ -1,0 +1,36 @@
+import { describe, expect, it } from 'vitest';
+import { fechaHora, soloFecha, hora, decimal, porcentaje } from './formato';
+
+describe('formato', () => {
+  it('decimal usa coma y un decimal', () => {
+    expect(decimal(4.4)).toBe('4,4');
+    expect(decimal(null)).toBe('—');
+  });
+
+  it('porcentaje redondea y tolera total 0', () => {
+    expect(porcentaje(16, 18)).toBe(89);
+    expect(porcentaje(5, 0)).toBe(0);
+  });
+
+  it('soloFecha no corre el día por la zona horaria', () => {
+    expect(soloFecha('2026-08-01')).toContain('1');
+    expect(soloFecha(null)).toBe('—');
+  });
+});
+
+describe('formato de fechas y horas', () => {
+  it('sin valor muestran un guion largo', () => {
+    expect(fechaHora(null)).toBe('—');
+    expect(fechaHora(undefined)).toBe('—');
+    expect(soloFecha(null)).toBe('—');
+    expect(hora(null)).toBe('—');
+  });
+
+  it('un texto que no es fecha no rompe la pantalla', () => {
+    expect(fechaHora('no-es-fecha')).toBe('—');
+  });
+
+  it('una fecha ISO válida se muestra con el año', () => {
+    expect(fechaHora('2026-10-28T15:00:00Z')).toContain('2026');
+  });
+});
