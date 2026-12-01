@@ -1,9 +1,7 @@
-import "@testing-library/jest-dom/vitest";
-import { cleanup } from "@testing-library/react";
 import { afterEach, vi } from "vitest";
 
+// vitest-browser-react ya desmonta lo renderizado después de cada test.
 afterEach(() => {
-  cleanup();
   sessionStorage.clear();
   vi.unstubAllGlobals();
   vi.useRealTimers();
