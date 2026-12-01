@@ -22,11 +22,11 @@ Leyenda: ✅ hecho y verificado con pruebas · 🟡 hecho, falta probar en dispo
 
 ## Pendiente
 
-- ⬜ Probar en teléfono real: asistente, mantenedores, ícono, migración de Room v1 → v2 y apariencia.
+- ⬜ Probar en teléfono real: asistente, mantenedores, ícono y apariencia.
 - ⬜ Medir las metas del caso (tiempo de registro, tasa de respuesta); hoy son objetivos.
-- ⬜ Horas de participación por estudiante y lista de quién asistió a cada evento (hoy solo conteos).
-- ⬜ Recuperar contraseña desde la web.
-- ⬜ Quórum mínimo visible en la app.
-- ⬜ Validar `aud` y `token_use` del token en el backend (hoy un *id token* también se acepta).
-- ⬜ Cerrar `/api/auth/registro` (crearía cuentas MONITOR sin control).
+- ⬜ Horas de participación por estudiante (la lista de quién asistió ya está: tarjeta «Quién asistió» en el evento).
+- ✅ Recuperar contraseña desde la web (`#/recuperar`, con pruebas; sin probar contra el backend real por decisión del estudiante).
+- ✅ Quórum mínimo visible en la app; validación de `token_use` y cierre de `/api/auth/registro` en el backend (desplegados).
+- ✅ Atomic Design: componentes en `atoms/`, `molecules/` y `organisms/`.
+- ⬜ Mockups de la web, CSV en Excel, vista móvil e informe impreso, CORS al dominio real (los hace el estudiante o quedan por hacer).
 - ⬜ Propagar borrados del catálogo a los teléfonos ya sincronizados.

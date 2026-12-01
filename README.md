@@ -213,7 +213,7 @@ npm run dev                 # http://localhost:5173
 | Comando | Qué hace |
 |---|---|
 | `npm run dev` | Servidor de desarrollo |
-| `npm test` | 228 pruebas (Vitest Browser Mode, Chromium) |
+| `npm test` | 231 pruebas (Vitest Browser Mode, Chromium); cobertura ≈ 96 % de líneas |
 | `npm run coverage` | Pruebas con reporte de cobertura (v8) en `coverage/` |
 | `npm run lint` | oxlint |
 | `npm run build` | Comprueba tipos (`tsc`, modo estricto) y genera `dist/` |
