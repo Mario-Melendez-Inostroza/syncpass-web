@@ -10,7 +10,7 @@ import { REFRESCO_QUORUM_MS } from '../../config/config';
 import { asistenciasACsv, descargarCsv } from '../../utils/csv';
 import { decimal, fechaHora, hora, porcentaje } from '../../utils/formato';
 import { useCarga } from '../../hooks/useCarga/useCarga';
-import { TarjetaComentarios, TarjetaQuorum } from '../EventoExtras/EventoExtras';
+import { TarjetaAsistencias, TarjetaComentarios, TarjetaQuorum } from '../EventoExtras/EventoExtras';
 
 function Cifra({ etiqueta, valor, nota }: { etiqueta: string; valor: string; nota?: string }) {
   return (
@@ -154,6 +154,8 @@ export function EventoPagina({ id }: { id: number }) {
               <p className="mt-4 text-sm text-zinc-500 dark:text-zinc-400">Todavía no hay encuestas sincronizadas.</p>
             )}
           </Tarjeta>
+
+          <TarjetaAsistencias eventoId={id} />
 
           <TarjetaComentarios eventoId={id} enVivo={enVivo} />
 

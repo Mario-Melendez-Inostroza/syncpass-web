@@ -65,3 +65,42 @@ describe('comentarios del evento', () => {
     await expect.element(screen.getByText('Todavía no hay comentarios.', { exact: true })).toBeInTheDocument();
   });
 });
+
+describe('quién asistió', () => {
+  const filas = [
+    { codigo: 'DEMO-002', tipo: 'ESTUDIANTE', estadoInscripcion: 'INSCRITO', marcadoEn: '2026-11-05T15:20:00Z', estadoValidacion: 'FUERA_DE_RADIO', distanciaMetros: 340, satisfaccion: null, utilidad: null },
+    { codigo: 'DEMO-001', tipo: 'VECINO', estadoInscripcion: 'INSCRITO', marcadoEn: '2026-11-05T15:05:00Z', estadoValidacion: 'VALIDA', distanciaMetros: 12, satisfaccion: 5, utilidad: 4 },
+  ];
+
+  it('no pide la lista hasta que se abre, y luego la muestra ordenada por hora', async () => {
+    const llamadas: string[] = [];
+    servidor((l) => {
+      llamadas.push(l.url);
+      return /\/api\/eventos\/12\/asistencias$/.test(l.url) ? json(sobre(filas)) : undefined;
+    });
+    ir('#/eventos/12');
+    const screen = await render(<App />);
+    await expect.element(screen.getByRole('button', { name: 'Ver quién asistió' })).toBeInTheDocument();
+    expect(llamadas.some((u) => u.endsWith('/asistencias'))).toBe(false);
+
+    await screen.getByRole('button', { name: 'Ver quién asistió' }).click();
+
+    await expect.element(screen.getByText('2 personas asistieron', { exact: true })).toBeInTheDocument();
+    const codigos = [...document.querySelectorAll('tbody td:first-child')].map((td) => td.textContent);
+    expect(codigos).toEqual(['DEMO-001', 'DEMO-002']);
+    const celdas = [...document.querySelectorAll('tbody td')].map((td) => td.textContent);
+    expect(celdas).toContain('Fuera del radio');
+    expect(celdas).toContain('Dentro del radio');
+    expect(celdas.filter((c) => c === 'Respondida')).toHaveLength(1);
+  });
+
+  it('si todavía no hay asistencias lo dice', async () => {
+    servidor((l) => (/\/asistencias$/.test(l.url) ? json(sobre([])) : undefined));
+    ir('#/eventos/12');
+    const screen = await render(<App />);
+
+    await screen.getByRole('button', { name: 'Ver quién asistió' }).click();
+
+    await expect.element(screen.getByText('Todavía no hay asistencias sincronizadas.', { exact: true })).toBeInTheDocument();
+  });
+});

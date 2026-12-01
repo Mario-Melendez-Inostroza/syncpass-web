@@ -1,5 +1,6 @@
-import { obtenerComentarios } from '../../api/endpoints';
-import type { ResumenEvento } from '../../api/tipos';
+import { useState } from 'react';
+import { obtenerAsistenciasEvento, obtenerComentarios } from '../../api/endpoints';
+import type { AsistenciaFila, ResumenEvento } from '../../api/tipos';
 import { Barra } from '../../components/Barra/Barra';
 import { Cargando } from '../../components/Cargando/Cargando';
 import { ErrorCaja } from '../../components/ErrorCaja/ErrorCaja';
@@ -82,6 +83,78 @@ export function TarjetaComentarios({ eventoId, enVivo }: { eventoId: number; enV
             </li>
           ))}
         </ul>
+      )}
+    </Tarjeta>
+  );
+}
+
+const UBICACION: Record<AsistenciaFila['estadoValidacion'], string> = {
+  VALIDA: 'Dentro del radio',
+  FUERA_DE_RADIO: 'Fuera del radio',
+  SIN_UBICACION: 'Sin ubicación',
+};
+
+function ListaAsistencias({ eventoId }: { eventoId: number }) {
+  const { datos, error, cargando, recargar } = useCarga(() => obtenerAsistenciasEvento(eventoId));
+  if (error && !datos) return <ErrorCaja error={error} onReintentar={() => void recargar()} />;
+  if (cargando && !datos) return <Cargando texto="Cargando la lista…" />;
+  if (!datos || datos.length === 0) {
+    return <p className="text-sm text-zinc-500 dark:text-zinc-400">Todavía no hay asistencias sincronizadas.</p>;
+  }
+  const filas = [...datos].sort((a, b) => a.marcadoEn.localeCompare(b.marcadoEn));
+  return (
+    <div className="overflow-x-auto">
+      <p className="mb-2 text-sm font-medium">
+        {filas.length} {filas.length === 1 ? 'persona asistió' : 'personas asistieron'}
+      </p>
+      <table className="w-full text-left text-sm">
+        <thead className="text-xs uppercase text-zinc-500 dark:text-zinc-400">
+          <tr>
+            <th className="py-2 pr-3">Código</th>
+            <th className="py-2 pr-3">Tipo</th>
+            <th className="py-2 pr-3">Hora</th>
+            <th className="py-2 pr-3">Ubicación</th>
+            <th className="py-2">Encuesta</th>
+          </tr>
+        </thead>
+        <tbody className="divide-y divide-zinc-200 dark:divide-zinc-800">
+          {filas.map((f) => (
+            <tr key={f.codigo}>
+              <td className="py-2 pr-3 font-medium">{f.codigo}</td>
+              <td className="py-2 pr-3">{f.tipo.charAt(0) + f.tipo.slice(1).toLowerCase()}</td>
+              <td className="py-2 pr-3">{fechaHora(f.marcadoEn)}</td>
+              <td className="py-2 pr-3">{UBICACION[f.estadoValidacion]}</td>
+              <td className="py-2">{f.satisfaccion !== null ? 'Respondida' : '—'}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+/**
+ * Quién asistió al evento (caso §2.4: trazabilidad con marcas de tiempo). Solo código sintético y tipo: ningún dato personal
+ * (§5.1). Se pide al servidor únicamente cuando se abre, para no cargar la página con una lista larga.
+ */
+export function TarjetaAsistencias({ eventoId }: { eventoId: number }) {
+  const [abierta, setAbierta] = useState(false);
+  return (
+    <Tarjeta>
+      <h2 className="mb-1 text-lg font-semibold">Quién asistió</h2>
+      <p className="mb-4 text-sm text-zinc-500 dark:text-zinc-400">
+        Una fila por persona marcada y ya sincronizada, con su hora. No incluye datos personales.
+      </p>
+      {abierta ? (
+        <ListaAsistencias eventoId={eventoId} />
+      ) : (
+        <button
+          type="button"
+          onClick={() => setAbierta(true)}
+          className="inline-flex min-h-11 items-center rounded-xl border border-blue-200 px-4 text-sm font-semibold text-blue-700 hover:bg-blue-50"
+        >
+          Ver quién asistió
+        </button>
       )}
     </Tarjeta>
   );
