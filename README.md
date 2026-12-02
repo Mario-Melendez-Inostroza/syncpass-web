@@ -276,4 +276,4 @@ Proyecto del curso DSY1105 · Desarrollo de Aplicaciones Móviles · Duoc UC.
 |---|---|---|
 | Mario Meléndez | [Mario-Melendez-Inostroza](https://github.com/Mario-Melendez-Inostroza) | Desarrollo e integración del sistema |
 | Benjamín Canales | [bx1423](https://github.com/bx1423) | Pruebas del formato del código QR del asistente (`src/utils/qrText.test.ts`) |
-| María José Huenul | [Monnacohu](https://github.com/Monnacohu) | Pruebas del formato de fechas y horas (`src/utils/formato.test.ts`) |
+| María José Huenul | [Monnacohu](https://github.com/Monnacohu) | Pruebas del formato de fechas y horas (`src/utils/format.test.ts`) |
