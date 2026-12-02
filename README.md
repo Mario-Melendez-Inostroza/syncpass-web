@@ -61,12 +61,12 @@ conversaciones anteriores; lo que está escrito en estos archivos es lo que lee 
 | Archivo | Qué contiene |
 |---|---|
 | [`AGENTS.md`](AGENTS.md) y `CLAUDE.md` | Guía de entrada: qué es el proyecto, stack, comandos, estructura, convenciones y qué comprobar antes de dar algo por terminado |
-| [`docs/ia/CONTEXTO.md`](docs/ia/CONTEXTO.md) | El caso resumido: problema, roles, datos, metas y restricciones |
-| [`docs/ia/REGLAS.md`](docs/ia/REGLAS.md) | **Instrucciones y restricciones**: sin datos personales, sin secretos, autorización en el servidor, pruebas obligatorias, las acciones de permisos las ejecuta una persona |
-| [`docs/ia/ROADMAP.md`](docs/ia/ROADMAP.md) | Fases del proyecto con su estado real y lo pendiente |
-| [`docs/ia/DECISIONES.md`](docs/ia/DECISIONES.md) | Decisiones de diseño con su porqué (offline-first, idempotencia, roles, sin datos personales…) |
-| [`docs/ia/FLUJO-DE-TRABAJO.md`](docs/ia/FLUJO-DE-TRABAJO.md) | El ciclo de trabajo, quién hace qué y cómo se verifica lo que escribe la IA |
-| [`docs/ia/PROMPTS.md`](docs/ia/PROMPTS.md) | Plantillas de instrucciones por tipo de tarea (funcionalidad, error, pruebas, revisión, despliegue) |
+| [`docs/CONTEXTO.md`](docs/CONTEXTO.md) | El caso resumido: problema, roles, datos, metas y restricciones |
+| [`docs/REGLAS.md`](docs/REGLAS.md) | **Instrucciones y restricciones**: sin datos personales, sin secretos, autorización en el servidor, pruebas obligatorias, las acciones de permisos las ejecuta una persona |
+| [`docs/ROADMAP.md`](docs/ROADMAP.md) | Fases del proyecto con su estado real y lo pendiente |
+| [`docs/DECISIONES.md`](docs/DECISIONES.md) | Decisiones de diseño con su porqué (offline-first, idempotencia, roles, sin datos personales…) |
+| [`docs/FLUJO-DE-TRABAJO.md`](docs/FLUJO-DE-TRABAJO.md) | El ciclo de trabajo, quién hace qué y cómo se verifica lo que escribe la IA |
+| [`docs/PROMPTS.md`](docs/PROMPTS.md) | Plantillas de instrucciones por tipo de tarea (funcionalidad, error, pruebas, revisión, despliegue) |
 
 **El ciclo de cada tarea:** especificar → la IA propone un plan y una persona lo aprueba → implementar en pasos pequeños →
 **verificar ejecutando** (compilación, pruebas, lint, prueba real contra la nube) → una persona revisa el cambio → Pull Request con
@@ -114,7 +114,7 @@ Cada formulario valida **antes de enviar** y, si el servidor rechaza algo, muest
 | **Vite 8** | Herramienta de desarrollo y compilación | Arranca al instante y recarga en caliente; genera un `dist/` pequeño y estático que se publica en cualquier hosting |
 | **Tailwind CSS 4** | Estilos con **clases utilitarias** (`flex`, `p-4`, `text-sky-700`) escritas junto al componente | No hay hojas de estilo enormes ni nombres de clase que inventar; el diseño queda consistente y los colores de marca viven en un solo lugar (`index.css`) |
 | **wouter** | Enrutador mínimo | Pesa muy poco; con rutas por `#` sirve en cualquier hosting estático sin reglas de reescritura |
-| **Vitest (Browser Mode) + vitest-browser-react + Playwright** | Pruebas de componentes y lógica, ejecutadas en un **Chromium real** | Prueban como las usa una persona (buscan "botón Guardar"), con un servidor simulado y en un navegador de verdad, no simulado. La guía del curso está en [`docs/GUIA-PROFE-TESTING.md`](docs/GUIA-PROFE-TESTING.md) |
+| **Vitest (Browser Mode) + vitest-browser-react + Playwright** | Pruebas de componentes y lógica, ejecutadas en un **Chromium real** | Prueban como las usa una persona (buscan "botón Guardar"), con un servidor simulado y en un navegador de verdad, no simulado. |
 | **qrcode** | Genera la matriz del QR | Dibujamos el QR como **SVG** propio, sin canvas, imprimible |
 | **fontsource (Plus Jakarta Sans)** | Tipografía empaquetada | La web no pide nada a servidores de terceros |
 
