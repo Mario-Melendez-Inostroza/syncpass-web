@@ -4,8 +4,8 @@ Página de inicio pública, panel del coordinador y portal del asistente. Habla 
 
 **Stack:** React 19 · TypeScript (modo estricto) · Vite 8 · Tailwind 4 · wouter · Vitest (Browser Mode) + vitest-browser-react
 
-Antes de tocar nada lee `docs/ia/REGLAS.md` y `docs/ia/CONTEXTO.md`; las decisiones ya tomadas están en `docs/ia/DECISIONES.md` y
-el estado del proyecto en `docs/ia/ROADMAP.md`.
+Antes de tocar nada lee `docs/REGLAS.md` y `docs/CONTEXTO.md`; las decisiones ya tomadas están en `docs/DECISIONES.md` y
+el estado del proyecto en `docs/ROADMAP.md`.
 
 ## Comandos
 
@@ -50,4 +50,4 @@ trae su `*.test.tsx` en su misma carpeta; `src/test/` no es para tests.
 1. `npm run lint`, `npm test` y `npm run build` sin errores.
 2. Hay pruebas para lo nuevo y fallan si se rompe la regla a propósito.
 3. No se versionó ningún secreto, dato personal ni archivo de IDE.
-4. El README y `docs/ia/ROADMAP.md` reflejan lo hecho, y lo no comprobado está declarado.
+4. El README y `docs/ROADMAP.md` reflejan lo hecho, y lo no comprobado está declarado.
