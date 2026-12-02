@@ -1,6 +1,6 @@
 import { GRUPO_ASISTENTE, GRUPO_COORDINADOR, GRUPO_MONITOR } from '../config/config';
 
-export interface Usuario {
+export interface User {
   sub: string;
   email: string;
   nombre: string;
@@ -37,7 +37,7 @@ function texto(valor: unknown): string {
 }
 
 /** Usuario según el id token: el access token de Cognito no trae email ni name. */
-export function usuarioDe(idToken: string | null | undefined): Usuario | null {
+export function usuarioDe(idToken: string | null | undefined): User | null {
   const payload = decodificarPayload(idToken);
   if (!payload) return null;
   const grupos = Array.isArray(payload['cognito:groups'])
@@ -51,9 +51,9 @@ export function usuarioDe(idToken: string | null | undefined): Usuario | null {
   };
 }
 
-const pertenece = (usuario: Usuario, grupo: string) =>
+const pertenece = (usuario: User, grupo: string) =>
   usuario.grupos.some((g) => g.toUpperCase() === grupo);
 
-export const esCoordinador = (usuario: Usuario) => pertenece(usuario, GRUPO_COORDINADOR);
-export const esMonitor = (usuario: Usuario) => pertenece(usuario, GRUPO_MONITOR);
-export const esAsistente = (usuario: Usuario) => pertenece(usuario, GRUPO_ASISTENTE);
+export const esCoordinador = (usuario: User) => pertenece(usuario, GRUPO_COORDINADOR);
+export const esMonitor = (usuario: User) => pertenece(usuario, GRUPO_MONITOR);
+export const esAsistente = (usuario: User) => pertenece(usuario, GRUPO_ASISTENTE);

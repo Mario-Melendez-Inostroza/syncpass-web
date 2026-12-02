@@ -1,4 +1,4 @@
-import type { AsistenciaFila, Informe } from '../api/tipos';
+import type { AttendanceRow, Report } from '../api/types';
 
 /**
  * Reporte de asistencia en CSV (caso §2.4: reportes automáticos).
@@ -12,7 +12,7 @@ const SEPARADOR = ';';
 const SALTO = '\r\n';
 const BOM = '﻿';
 
-export type Celda = string | number | null | undefined;
+export type Cell = string | number | null | undefined;
 
 /**
  * Una celda de texto que empieza por `=`, `+`, `-` o `@` la interpreta como fórmula Excel o Calc (inyección de
@@ -22,30 +22,30 @@ function neutralizar(texto: string): string {
   return /^[=+\-@\t\r]/.test(texto) ? `'${texto}` : texto;
 }
 
-function celda(valor: Celda): string {
+function celda(valor: Cell): string {
   if (valor === null || valor === undefined) return '';
   const texto = typeof valor === 'number' ? String(valor) : neutralizar(valor);
   return /[;"\r\n]/.test(texto) ? `"${texto.replaceAll('"', '""')}"` : texto;
 }
 
 /** Arma el texto CSV (con BOM) a partir de los encabezados y las filas. */
-export function aCsv(encabezados: string[], filas: Celda[][]): string {
+export function aCsv(encabezados: string[], filas: Cell[][]): string {
   const lineas = [encabezados, ...filas].map((fila) => fila.map(celda).join(SEPARADOR));
   return BOM + lineas.join(SALTO) + SALTO;
 }
 
-const TIPOS: Record<AsistenciaFila['tipo'], string> = {
+const TIPOS: Record<AttendanceRow['tipo'], string> = {
   ESTUDIANTE: 'Estudiante',
   VECINO: 'Vecino',
   DOCENTE: 'Docente',
 };
 
-const INSCRIPCION: Record<AsistenciaFila['estadoInscripcion'], string> = {
+const INSCRIPCION: Record<AttendanceRow['estadoInscripcion'], string> = {
   INSCRITO: 'Inscrito',
   SIN_INSCRIPCION: 'Sin inscripción',
 };
 
-const VALIDACION: Record<AsistenciaFila['estadoValidacion'], string> = {
+const VALIDACION: Record<AttendanceRow['estadoValidacion'], string> = {
   VALIDA: 'Dentro del radio',
   FUERA_DE_RADIO: 'Fuera del radio',
   SIN_UBICACION: 'Sin ubicación',
@@ -63,7 +63,7 @@ const ENCABEZADOS = [
 ];
 
 /** CSV de las asistencias de un evento. La hora va en ISO UTC: no depende de la zona horaria de quien abra el archivo. */
-export function asistenciasACsv(filas: AsistenciaFila[]): string {
+export function asistenciasACsv(filas: AttendanceRow[]): string {
   return aCsv(
     ENCABEZADOS,
     filas.map((f) => [
@@ -106,7 +106,7 @@ function textoQuorum(minimo: number | null, cumplido: boolean | null): string {
 }
 
 /** CSV del informe de impacto: una fila por evento, con el proyecto al que pertenece. */
-export function informeACsv(informe: Informe): string {
+export function informeACsv(informe: Report): string {
   return aCsv(
     ENCABEZADOS_INFORME,
     informe.proyectos.flatMap((p) =>

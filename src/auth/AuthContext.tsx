@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { cerrarSesionServidor, iniciarSesionServidor } from '../api/endpoints';
 import { esAsistente, esCoordinador, esMonitor, usuarioDe } from './jwt';
-import { AccesoDenegadoError, AuthContext, type EstadoAuth } from './contexto';
-import { sesion } from './sesion';
+import { AccessDeniedError, AuthContext, type AuthState } from './context';
+import { sesion } from './session';
 
 /**
  * Lee la sesión guardada. Solo cuenta como activa si el token es legible y el usuario es COORDINADOR o ASISTENTE.
@@ -11,7 +11,7 @@ import { sesion } from './sesion';
  * 200 con cualquier token, así que cualquier texto guardado daba por autenticado. La validez real la decide el
  * servidor en cada petición; si el token venció, el cliente HTTP lo renueva o cierra la sesión.
  */
-function estadoGuardado(): EstadoAuth {
+function estadoGuardado(): AuthState {
   const guardada = sesion.leer();
   if (!guardada) return { tipo: 'anonimo' };
   const usuario = usuarioDe(guardada.idToken);
@@ -23,7 +23,7 @@ function estadoGuardado(): EstadoAuth {
 }
 
 export function AuthProvider({ children }: { children: ReactNode }) {
-  const [estado, setEstado] = useState<EstadoAuth>(estadoGuardado);
+  const [estado, setEstado] = useState<AuthState>(estadoGuardado);
 
   // Si la sesión cambia desde fuera (el servidor rechazó la renovación), la interfaz se entera sola.
   useEffect(() => sesion.suscribir(() => setEstado(estadoGuardado())), []);
@@ -31,13 +31,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const iniciarSesion = useCallback(async (email: string, password: string) => {
     const tokens = await iniciarSesionServidor(email.trim(), password);
     if (!tokens.accessToken || !tokens.idToken) {
-      throw new AccesoDenegadoError('La respuesta del servidor está incompleta.');
+      throw new AccessDeniedError('La respuesta del servidor está incompleta.');
     }
 
     const usuario = usuarioDe(tokens.idToken);
     if (!usuario || !(esCoordinador(usuario) || esAsistente(usuario))) {
       // Nunca se guarda la sesión de quien no puede usar esta web.
-      throw new AccesoDenegadoError(
+      throw new AccessDeniedError(
         usuario && esMonitor(usuario)
           ? 'Esta web es para coordinadores y asistentes. Tu usuario es de monitor: usa la app Android.'
           : 'Tu usuario no pertenece al grupo COORDINADOR ni ASISTENTE. Pide a un administrador que lo agregue.',
