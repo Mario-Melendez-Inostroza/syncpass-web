@@ -41,4 +41,11 @@ describe('hora', () => {
   });
 });
 
+describe('numeroOpcional con otros casos', () => {
+  it('acepta negativos y espacios alrededor, y rechaza dos puntos decimales', () => {
+    expect(numeroOpcional('-7')).toBe(-7);
+    expect(numeroOpcional(' 12 ')).toBe(12);
+    expect(numeroOpcional('1.2.3')).toBeNaN();
+  });
+});
 
