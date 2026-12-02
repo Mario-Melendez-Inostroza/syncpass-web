@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { fechaHora, soloFecha, hora, decimal, porcentaje } from './format';
+import{ numeroOpcional} from './form';
 
 describe('formato', () => {
   it('decimal usa coma y un decimal', () => {
