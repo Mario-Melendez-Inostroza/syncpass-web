@@ -44,12 +44,12 @@ function Frame({ children }: { children: ReactNode }) {
   return (
     <div className="min-h-screen">
       <header className="sticky top-0 z-20 border-b border-blue-100 bg-white shadow-[0_8px_24px_-20px_rgba(11,60,160,0.5)] print:hidden dark:border-zinc-800 dark:bg-zinc-900">
-        <div className="mx-auto flex h-[76px] max-w-6xl items-center justify-between gap-4 px-4">
-          <div className="flex items-center gap-8">
-            <Link href="/" aria-label="SyncPass, panel del coordinador">
+        {/* En un teléfono no caben logo, menú y salida en una fila: el menú baja a la segunda. */}
+        <div className="mx-auto flex min-h-[76px] max-w-6xl flex-wrap items-center gap-x-8 px-4 pt-2 sm:h-[76px] sm:flex-nowrap sm:pt-0">
+            <Link href="/" aria-label="SyncPass, panel del coordinador" className="inline-flex min-h-11 shrink-0 items-center">
               <Logo />
             </Link>
-            <nav aria-label="Panel" className="flex items-center gap-1 text-sm">
+            <nav aria-label="Panel" className="order-last flex w-full items-center gap-1 text-sm sm:order-none sm:w-auto">
               {secciones.map(({ href, texto, activa }) => (
                 <Link
                   key={href}
@@ -57,7 +57,7 @@ function Frame({ children }: { children: ReactNode }) {
                   aria-current={activa ? 'page' : undefined}
                   className={`relative inline-flex min-h-11 items-center px-3 font-medium ${
                     activa
-                      ? 'font-semibold text-[#0a1445] after:absolute after:inset-x-2 after:-bottom-[15px] after:h-[3px] after:rounded-full after:bg-blue-600 dark:text-white'
+                      ? 'font-semibold text-[#0a1445] after:absolute after:inset-x-2 after:bottom-0 sm:after:-bottom-[15px] after:h-[3px] after:rounded-full after:bg-blue-600 dark:text-white'
                       : 'text-slate-600 hover:text-blue-600 dark:text-zinc-300 dark:hover:text-white'
                   }`}
                 >
@@ -65,8 +65,7 @@ function Frame({ children }: { children: ReactNode }) {
                 </Link>
               ))}
             </nav>
-          </div>
-          <div className="flex items-center gap-3 text-sm">
+          <div className="ml-auto flex items-center gap-3 text-sm">
             <span className="hidden text-right leading-tight sm:block">
               <span className="block font-medium text-zinc-800 dark:text-zinc-100">{usuario?.nombre || usuario?.email}</span>
               <span className="block text-xs text-zinc-500 dark:text-zinc-400">{soloAsistente ? 'Asistente' : 'Coordinador'}</span>
